@@ -50,6 +50,8 @@ struct InputFrame {
     bool has_tensors() const;
     const std::optional<entity::NativeTensor>& opt_index_tensor() const;
     const std::vector<entity::NativeTensor>& field_tensors() const;
+    std::optional<entity::NativeTensor> opt_index_tensor() &&;
+    std::vector<entity::NativeTensor> field_tensors() &&;
     const SegmentInMemory& segment() const;
 
     mutable arcticdb::proto::descriptors::NormalizationMetadata norm_meta;

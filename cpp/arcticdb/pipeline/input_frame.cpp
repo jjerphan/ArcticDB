@@ -132,6 +132,16 @@ const std::vector<entity::NativeTensor>& InputFrame::field_tensors() const {
     return std::get<InputTensors>(input_data).field_tensors;
 }
 
+std::optional<entity::NativeTensor> InputFrame::opt_index_tensor() && {
+    util::check(has_tensors(), "InputFrame index_tensor requested but holds SegmentInMemory");
+    return std::move(std::get<InputTensors>(input_data).index_tensor);
+}
+
+std::vector<entity::NativeTensor> InputFrame::field_tensors() && {
+    util::check(has_tensors(), "InputFrame field_tensors requested but holds SegmentInMemory");
+    return std::move(std::get<InputTensors>(input_data).field_tensors);
+}
+
 const SegmentInMemory& InputFrame::segment() const {
     util::check(has_segment(), "InputFrame segment requested but holds InputTensors");
     return std::get<InputSegment>(input_data).seg;
